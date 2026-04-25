@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="launcher-shell">
+    <section class="launcher-card" aria-labelledby="launcherTitle">
+      <div class="launcher-header">
+        <div class="brand-mark" aria-hidden="true">AI</div>
+        <button id="toolsInfoButton" class="info-button" type="button" aria-label="Show available tools" aria-expanded="false" aria-controls="toolsInfoPanel">i</button>
+      </div>
+
+      <p class="eyebrow">AI Research Assistant</p>
+      <h1 id="launcherTitle">Open the assistant</h1>
+
+      <p class="launcher-copy">
+        Open the larger workspace.
+      </p>
+
+      <div id="toolsInfoPanel" class="tools-panel" hidden>
+        <h2>Tools</h2>
+        <ul>
+          <li><strong>Calculator</strong> for exact math</li>
+          <li><strong>Web Scraper</strong> for live page content</li>
+          <li><strong>Stock Price</strong> for real-time market data</li>
+          <li><strong>News</strong> for current headlines</li>
+          <li><strong>Weather</strong> for live conditions</li>
+        </ul>
+      </div>
+
+      <button id="openAssistant" class="primary-button" type="button">Open assistant</button>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

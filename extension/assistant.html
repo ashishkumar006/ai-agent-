@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Assistant</title>
+  <link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-bar card">
+      <div class="brand-block">
+        <div class="brand-mark">AI</div>
+        <div class="brand-copy">
+          <p class="eyebrow">AI Research Assistant</p>
+          <h1>Chat with live tools.</h1>
+          <p class="hero-subtitle">Ask your question below.</p>
+        </div>
+      </div>
+
+      <div class="app-bar-actions">
+        <div id="connectionStatus" class="status-pill status-pending">Checking backend connection...</div>
+        <button id="toolsInfoButton" class="info-button" type="button" aria-label="Show available tools" aria-expanded="false" aria-controls="toolsInfoPanel">i</button>
+        <div id="toolsInfoPanel" class="tools-panel" hidden>
+          <h2>Tools used</h2>
+          <ul>
+            <li><strong>Calculator</strong> for exact math</li>
+            <li><strong>Web Scraper</strong> for live page content</li>
+            <li><strong>Stock Price</strong> for real-time market data</li>
+            <li><strong>News</strong> for current headlines</li>
+            <li><strong>Weather</strong> for live conditions</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="chat-layout">
+      <section class="card chat-card">
+        <div id="reasoning-chain" class="chat-stream" aria-live="polite" aria-label="Conversation stream">
+          <div class="welcome-card">
+            <div class="welcome-copy">
+              <p class="welcome-kicker">Chat-ready workspace</p>
+              <h2>Ask naturally and get clear answers.</h2>
+              <p>Use live tools for math, weather, stocks, news, and web pages. The conversation stays in context until you clear it.</p>
+            </div>
+            <div class="prompt-grid">
+              <button type="button" class="prompt-chip" data-prompt="What is 15% of 2840?">Calculate a percentage</button>
+              <button type="button" class="prompt-chip" data-prompt="What is the current stock price of AAPL?">Check AAPL stock</button>
+              <button type="button" class="prompt-chip" data-prompt="Summarize the latest AI news.">Summarize AI news</button>
+              <button type="button" class="prompt-chip" data-prompt="Summarize the content from https://www.wikipedia.org/wiki/Artificial_intelligence">Summarize a webpage</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="composerForm" class="composer-dock">
+          <div class="composer-shell">
+            <textarea id="query" class="query-input" rows="4" placeholder="Message the assistant..."></textarea>
+
+            <div class="composer-actions">
+              <button id="clear-btn" class="secondary-button" type="button">Clear</button>
+              <button id="research-btn" class="primary-button" type="submit">Send</button>
+            </div>
+          </div>
+
+          <div class="composer-meta">
+            <div id="status" class="inline-status">Ready when the backend is running.</div>
+            <div class="composer-hint">Enter to send · Shift+Enter for newline</div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="assistant.js"></script>
+</body>
+</html>

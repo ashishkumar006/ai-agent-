@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "AI Research Assistant",
+  "version": "2.0.0",
+  "description": "Agentic AI that researches topics with multi-tool orchestration using Gemini API",
+  "action": {
+    "default_title": "AI Research Assistant"
+  },
+  "options_ui": {
+    "page": "assistant.html",
+    "open_in_tab": true
+  },
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://www.alphavantage.co/*",
+    "https://newsapi.org/*",
+    "https://api.open-meteo.com/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
